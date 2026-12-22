@@ -1126,17 +1126,29 @@ function draw(){
   let pw=0,phh=0;if(ph&&im){pw=250*sc*STG[e.m.st|0];phh=pw*(im.height||im.naturalHeight)/(im.width||im.naturalWidth);H2=Math.max(70,phh/.86);W2=pw}
   let dx=0;if(e.lg>0)dx=Math.sin((1-e.lg/.28)*Math.PI)*24*e.face;
   if(e.kind==='ally'&&e.lead){c.strokeStyle='rgba(242,169,0,.9)';c.lineWidth=3;c.beginPath();c.ellipse(e.x,e.y,44*sc,13*sc,0,0,7);c.stroke()}
+  /* 걸음걸이 */
+  const mv=e._px==null?0:Math.min(40,Math.hypot(e.x-e._px,e.y-e._py));e._px=e.x;e._py=e.y;e._sp=(e._sp||0)*.8+mv*.2;
+  const moving=e._sp>.4&&!e.down,bs=SPEC[e.m.sp]?SPEC[e.m.sp].base:'quad';
+  let hop=0,tilt=0,sqx=1,sqy=1;
+  if(e.down){}
+  else if(bs==='fly'){const f=Math.sin(W.t*(moving?12:7)+(e.x%5));sqy=1+f*.07;sqx=1-f*.03;hop=f*6*sc}
+  else if(bs==='sea'){const f=Math.sin(W.t*(moving?6:3)+(e.x%5));tilt=f*.07;hop=f*4*sc}
+  else if(moving){e._ph=(e._ph||0)+Math.min(.45,mv*.05/sc);const st=Math.sin(e._ph),ab=Math.abs(st),cs=Math.abs(Math.cos(e._ph));
+   hop=ab*(bs==='bi'?10:6)*sc;tilt=st*(bs==='bi'?.07:.04);sqy=1-cs*.05;sqx=1+cs*.035;
+   const sg=st>=0?1:-1;if(e._sg&&sg!==e._sg&&W.fx.length<80)W.fx.push({x:e.x+(Math.random()-.5)*40*sc,y:e.y,dust:1,age:0,life:.55,r:11*sc});e._sg=sg}
+  else{sqy=1+Math.sin(W.t*2.6+(e.x%7))*.015;sqx=1-Math.sin(W.t*2.6+(e.x%7))*.008}
   c.save();
   if(e.down){c.globalAlpha=e.kind==='ally'?.45:Math.max(0,.75-e.downT/20);c.translate(e.x,e.y);c.rotate(e.face*.25);c.translate(-e.x,-e.y)}
-  c.translate(e.x+dx,0);
+  if(ph&&im){c.save();c.fillStyle='rgba(0,0,0,.28)';c.beginPath();c.ellipse(e.x+dx,e.y-2,pw*.36*(1-hop/(60*sc)),Math.max(6,pw*.05),0,0,7);c.fill();c.restore()}
+  c.translate(e.x+dx,e.y);
   if(e.face<0)c.scale(-1,1);
-  const bob=e.down?0:Math.sin(W.t*8+(e.x%7))*1.5;
-  if(ph){if(im){c.save();c.fillStyle='rgba(0,0,0,.28)';c.beginPath();c.ellipse(0,e.y-2,pw*.36,Math.max(6,pw*.05),0,0,7);c.fill();c.restore();
+  c.rotate(tilt);c.scale(sqx,sqy);
+  if(ph){if(im){
     if((e.m.st|0)>=5){c.shadowColor='rgba(255,200,60,.9)';c.shadowBlur=18}
-    const lift=SPEC[e.m.sp]&&SPEC[e.m.sp].base==='fly'&&e.m.sp!=='quetz'?40*sc:0;c.drawImage(im,-pw/2,e.y-phh-lift+bob*(lift?4:1),pw,phh);c.shadowBlur=0;
-    if(e.fl>0){c.globalCompositeOperation='lighter';c.globalAlpha=e.fl/.18*.7;c.drawImage(im,-pw/2,e.y-phh,pw,phh)}}}
-  else{if(im.complete&&im.naturalWidth)c.drawImage(im,-W2/2,e.y-H2*148/160+bob,W2,H2);
-  if(e.fl>0&&im.complete){c.globalCompositeOperation='lighter';c.globalAlpha=e.fl/.18*.8;c.drawImage(im,-W2/2,e.y-H2*148/160,W2,H2)}}
+    const lift=bs==='fly'&&e.m.sp!=='quetz'?40*sc:0;c.drawImage(im,-pw/2,-phh-lift-hop,pw,phh);c.shadowBlur=0;
+    if(e.fl>0){c.globalCompositeOperation='lighter';c.globalAlpha=e.fl/.18*.7;c.drawImage(im,-pw/2,-phh-lift-hop,pw,phh)}}}
+  else{if(im.complete&&im.naturalWidth)c.drawImage(im,-W2/2,-H2*148/160-hop,W2,H2);
+  if(e.fl>0&&im.complete){c.globalCompositeOperation='lighter';c.globalAlpha=e.fl/.18*.8;c.drawImage(im,-W2/2,-H2*148/160-hop,W2,H2)}}
   c.restore();
   /* 빛나는 별 */
   if(e.m.shiny&&!e.down){const age=W.t-(e.born??-9);if(age<2.6&&age>=0){c.save();c.fillStyle='#ffe066';c.shadowColor='#ffd23f';c.shadowBlur=8;c.globalAlpha=age>2?(2.6-age)/.6:1;for(let i=0;i<4;i++){const a=age*4+i*Math.PI/2;drawStar(c,e.x+Math.cos(a)*70*sc,e.y-45*sc+Math.sin(a)*34*sc,10)}c.restore()}}
@@ -1151,7 +1163,7 @@ function draw(){
   /* 잡기 말풍선 */
   if(e.down&&e.kind==='wild'){const b=Math.sin(W.t*5)*4,y=e.y-H2*.8+b;const bi=ballImg();if(bi.complete)c.drawImage(bi,e.x-24,y-24,48,48);c.font='14px "Do Hyeon"';c.fillStyle='#fff';c.strokeStyle='#000';c.lineWidth=3;c.strokeText('눌러서 잡기',e.x,y-28);c.fillText('눌러서 잡기',e.x,y-28)}
  }
- for(const f of W.fx){const k=f.age/f.life;c.strokeStyle=f.c;c.globalAlpha=1-k;c.lineWidth=4;c.beginPath();c.arc(f.x,f.y,(f.big?60:12)+k*(f.big?120:30),0,7);c.stroke();if(!f.big){c.fillStyle=f.c;for(let i=0;i<5;i++){const a=i*1.26+f.x;c.fillRect(f.x+Math.cos(a)*k*34-2,f.y+Math.sin(a)*k*34-2,4,4)}}c.globalAlpha=1}
+ for(const f of W.fx){const k=f.age/f.life;if(f.dust){c.fillStyle=`rgba(225,205,165,${.55*(1-k)})`;c.beginPath();c.ellipse(f.x,f.y-3,f.r*(1+k*1.6),f.r*.42*(1+k),0,0,7);c.fill();continue}c.strokeStyle=f.c;c.globalAlpha=1-k;c.lineWidth=4;c.beginPath();c.arc(f.x,f.y,(f.big?60:12)+k*(f.big?120:30),0,7);c.stroke();if(!f.big){c.fillStyle=f.c;for(let i=0;i<5;i++){const a=i*1.26+f.x;c.fillRect(f.x+Math.cos(a)*k*34-2,f.y+Math.sin(a)*k*34-2,4,4)}}c.globalAlpha=1}
  for(const t of W.txt){const k=t.age/t.life;c.globalAlpha=Math.min(1,(1-k)*2);c.font=`${t.sz}px "Black Han Sans"`;c.textAlign='center';c.lineWidth=5;c.strokeStyle='rgba(0,0,0,.8)';const y=t.y-k*40;c.strokeText(t.t,t.x,y);c.fillStyle=t.c;c.fillText(t.t,t.x,y);c.globalAlpha=1}
  c.restore();
  /* 화면 밖 화살표 */
@@ -1294,14 +1306,32 @@ function viewCatch(){
  const f=C.f;
  app.innerHTML=`<div class="msg">${C.ent.boss?'보스가 지쳤어요! 잡아 볼까요?':`<b>${josa(spName(f),'이','가')}</b> 지쳐 있어요. 볼을 던져 봐요!`}</div>
  <div class="field stage" id="stage">${scene(MAPS[S.cur].k)}<div class="ring" id="ring"></div><div class="wild" id="wild">${dino(f,{flip:1})}</div><div class="hint">↑ 볼을 잡고 휙!</div><div class="ball" id="ball">${BALL}</div></div>
- <div class="balls" id="balls"></div><div class="msg" id="msg" style="min-height:0">링이 작을 때 맞힐수록 Good → Nice → Great → Excellent → <b>참 잘했어요!</b> · 볼 ${S.balls}개</div>
+ <div class="balls" id="balls"></div><div class="msg" id="msg" style="min-height:0">공룡이 움직여요! 잘 보고 던져요. 링이 작을 때 맞힐수록 Good → Nice → Great → Excellent → <b>참 잘했어요!</b> · 볼 ${S.balls}개</div>
  <button class="btn sub" data-skip>그냥 보내 주기</button>`;
  if(C.balls<1){$('#msg').innerHTML='볼이 없어요! 상점에서 사 올 수 있어요';$('[data-skip]').insertAdjacentHTML('beforebegin','<button class="btn" data-toshop style="margin-bottom:10px">상점에서 볼 사기</button>')}
  balls();setupBall();spin();
 }
 function balls(){const b=$('#balls');if(b)b.innerHTML=Array.from({length:3},(_,i)=>`<i class="${i<C.balls?'':'used'}">${BALL}</i>`).join('')}
 const T=(x,y,s,r)=>`translate(${x-30}px,${y-30}px) scale(${s}) rotate(${r}deg)`;
-function spin(){const r=$('#ring'),t0=performance.now();cancelAnimationFrame(raf);const f=t=>{if(!r.isConnected)return;ringS=.3+.7*(.5+.5*Math.cos((t-t0)/1000*2.4));r.style.transform=`translate(-50%,-50%) scale(${ringS})`;r.classList.toggle('good',ringS<.52);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function spin(){const r=$('#ring'),wd=$('#wild'),t0=performance.now();let lt=t0;cancelAnimationFrame(raf);
+ const f=t=>{if(!r.isConnected)return;const dt=Math.min(.05,(t-lt)/1000);lt=t;ringS=.3+.7*(.5+.5*Math.cos((t-t0)/1000*2.4));
+  wildStep(dt,wd);r.style.left=`calc(50% + ${G.wx||0}px)`;
+  r.style.transform=`translate(-50%,-50%) scale(${ringS})`;r.classList.toggle('good',ringS<.52);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function wildStep(dt,wd){
+ if(!wd||!C)return;const M=G.mv||(G.mv={tx:0,wait:.8,ph:0,face:-1,hopT:0});G.wx=G.wx||0;
+ const lim=G.W*.24,sp=(C.ent.legend?115:C.ent.boss?100:72)*(1+(C.f.st|0)*.04),bs=C.f.sp==='lego'?'quad':(SPEC[C.f.sp]||{}).base;
+ let moving=false;
+ if(M.wait>0){M.wait-=dt;if(M.wait<=0){M.tx=(Math.random()*2-1)*lim;if(Math.abs(M.tx-G.wx)<lim*.4)M.tx=-Math.sign(G.wx||1)*lim*(.5+Math.random()*.5)}}
+ else{const d=M.tx-G.wx;if(Math.abs(d)<3){M.wait=.4+Math.random()*1.2;if(Math.random()<.3)M.hopT=.45}else{const st=Math.sign(d)*Math.min(Math.abs(d),sp*dt);G.wx+=st;M.face=d>0?1:-1;moving=true;M.ph+=Math.abs(st)*.09}}
+ let hop=0,tilt=0,sy=1;
+ if(M.hopT>0){M.hopT-=dt;hop=Math.sin((1-M.hopT/.45)*Math.PI)*28}
+ if(bs==='fly'){const q=Math.sin(performance.now()/90);sy=1+q*.07;hop+=q*5+6}
+ else if(bs==='sea'){tilt=Math.sin(performance.now()/300)*.08;hop+=Math.sin(performance.now()/300)*4}
+ else if(moving){const s=Math.sin(M.ph);hop+=Math.abs(s)*8;tilt=s*.07;sy=1-Math.abs(Math.cos(M.ph))*.05}
+ else sy=1+Math.sin(performance.now()/380)*.015;
+ wd.style.left=`calc(50% + ${G.wx}px)`;
+ const inner=wd.firstElementChild;if(inner){inner.style.transformOrigin='50% 100%';inner.style.transform=`translateY(${-hop}px) rotate(${tilt}rad) scale(${M.face>0?-1:1},${sy})`}
+}
 function setupBall(){
  const st=$('#stage'),ball=$('#ball');
  G={W:st.clientWidth,H:st.clientHeight};G.rest=[G.W/2,G.H-40];G.c=[G.W/2,G.H*.46];G.mw=$('#wild').clientWidth;
@@ -1319,13 +1349,14 @@ async function throwBall(rx,ry,vx,vy){
  const f=C.f,s=ringS,ball=$('#ball'),wild=$('#wild'),[cx,cy]=G.c;$('.hint')?.remove();
  C.balls--;S.balls--;balls();
  const speed=-vy,weak=speed<.75;let ex,ey,hit=false;
- if(weak){ex=rx+vx*90;ey=Math.max(cy+50,ry-110)}else{const t=(cy-ry)/vy;ex=rx+vx*t;ey=cy;hit=Math.abs(ex-cx)<G.mw*.4}
+ if(weak){ex=rx+vx*90;ey=Math.max(cy+50,ry-110)}else{const t=(cy-ry)/vy;ex=rx+vx*t;ey=cy}
  const peak=Math.min(ry,ey)-Math.min(110,30+speed*45);tone(380,.2,'sine');tone(760,.2,'sine',.15);
  const fly=ball.animate([{transform:T(rx,ry,1.1,0),easing:'ease-out'},{transform:T((rx+ex)/2,peak,.85,360),easing:'ease-in'},{transform:T(ex,ey,.6,720)}],{duration:weak?420:520,fill:'forwards'});
  await fly.finished;
+ const cxNow=G.c[0]+(G.wx||0);if(!weak)hit=Math.abs(ex-cxNow)<G.mw*.45;
  if(!hit){tone(220,.3,'sawtooth');const out=weak?[ex,G.H+70]:[ex+(ex-rx)*.6,ey-150];await ball.animate([{transform:T(ex,ey,.6,720)},{transform:T(...out,.4,900),opacity:0}],{duration:420,fill:'forwards'}).finished;ball.getAnimations().forEach(a=>a.cancel());ball.style.transform=T(...G.rest,1,0);$('#msg').innerHTML=weak?'힘이 약했어요! <b>더 세게 휙!</b>':'빗나갔어요! <b>공룡 쪽으로</b> 던져 봐요';return afterMiss()}
- const off=Math.abs(ex-cx)/(G.mw*.4),gi=s<.38&&off<.4?4:s<.52?3:s<.68?2:s<.85?1:0,GR=[['Good',0,'#cfd8cf'],['Nice',.06,'#7ad8ff'],['Great',.13,'#5fdc78'],['Excellent',.22,'#ffd23f'],['참 잘했어요!',.32,'#ff7ab0']][gi];
- cancelAnimationFrame(raf);$('#ring').classList.add('off');fly.cancel();ball.style.transform=T(cx,cy,.6,0);
+ const off=Math.abs(ex-cxNow)/(G.mw*.45),gi=s<.38&&off<.4?4:s<.52?3:s<.68?2:s<.85?1:0,GR=[['Good',0,'#cfd8cf'],['Nice',.06,'#7ad8ff'],['Great',.13,'#5fdc78'],['Excellent',.22,'#ffd23f'],['참 잘했어요!',.32,'#ff7ab0']][gi];
+ cancelAnimationFrame(raf);$('#ring').classList.add('off');fly.cancel();ball.style.transform=T(cxNow,cy,.6,0);
  {const g=document.createElement('div');g.className='grade g'+gi;g.style.color=GR[2];g.textContent=GR[0];$('#stage').appendChild(g);setTimeout(()=>g.remove(),1700);tune(gi>=4?[784,988,1175,1568]:gi>=3?[659,880,1046]:gi>=2?[587,784]:[523],.1);if(gi>=4)confetti()}
  wild.classList.add('in');await sleep(350);$('#msg').innerHTML='흔들... 흔들...';ball.classList.add('shake');for(let i=0;i<3;i++)tone(300,.08,'square',i*.5);
  await sleep(1550);ball.classList.remove('shake');
