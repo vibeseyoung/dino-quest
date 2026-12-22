@@ -27,7 +27,7 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
 button:disabled{opacity:.45;cursor:default}
 .dino,.egg{display:block;width:100%;height:auto;overflow:visible}
 .dph{display:flex!important;align-items:flex-end;justify-content:center;aspect-ratio:200/160;padding-bottom:4%}.dph img{display:block;height:auto;max-height:100%;object-fit:contain;filter:drop-shadow(0 6px 4px rgba(0,0,0,.35))}
-.gold{color:var(--amber)}.big2{font-family:"Black Han Sans";font-size:30px;margin:6px 0}.center{text-align:center}.left{text-align:left}
+.gold{color:var(--amber)}.big2{font-family:"Black Han Sans","Arial Black",sans-serif;font-size:30px;margin:6px 0}.center{text-align:center}.left{text-align:left}
 .stripe{height:10px;background:repeating-linear-gradient(-45deg,var(--amber) 0 12px,#111 12px 24px);border-radius:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -61,7 +61,7 @@ button:disabled{opacity:.45;cursor:default}
 .box .dino{width:min(72vw,290px);margin:0 auto}
 .box p{margin:8px 0}.box .btn{margin-top:10px}
 .sil .dino{filter:brightness(0);opacity:.45}
-.warn{background:var(--red);color:#fff;font-family:"Black Han Sans";font-size:20px;border-radius:8px;padding:6px;animation:blink .5s infinite alternate}
+.warn{background:var(--red);color:#fff;font-family:"Black Han Sans","Arial Black",sans-serif;font-size:20px;border-radius:8px;padding:6px;animation:blink .5s infinite alternate}
 @keyframes blink{to{opacity:.55}}
 .shake{animation:qk .25s infinite}@keyframes qk{50%{transform:translate(2px,-2px)}}
 body.alarm{animation:al .6s infinite alternate}@keyframes al{to{box-shadow:inset 0 0 120px rgba(230,59,46,.6)}}
@@ -104,7 +104,7 @@ input.nm:focus{outline:none;border-color:var(--amber)}
 .field{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1/1.02;border:3px solid var(--line)}
 .field>svg.bg{position:absolute;inset:0;width:100%;height:100%}
 .fieldview{aspect-ratio:1/.8}
-.fname{position:absolute;left:10px;top:10px;background:rgba(8,12,10,.82);border-radius:10px;padding:6px 12px 8px;font-family:"Black Han Sans";font-size:22px;display:flex;flex-direction:column}
+.fname{position:absolute;left:10px;top:10px;background:rgba(8,12,10,.82);border-radius:10px;padding:6px 12px 8px;font-family:"Black Han Sans","Arial Black",sans-serif;font-size:22px;display:flex;flex-direction:column}
 .fname .s{height:6px;margin-bottom:5px}
 .fname small{font-family:"Do Hyeon";font-size:14px;color:var(--mute)}
 .leaddino{position:absolute;left:2%;bottom:0;width:52%}
@@ -142,7 +142,7 @@ input.nm:focus{outline:none;border-color:var(--amber)}
 @keyframes lr{50%{transform:translate(22%,-10%)}}@keyframes ll{50%{transform:translate(-22%,10%)}}
 .hit{animation:hit .45s}@keyframes hit{20%,60%{transform:translateX(-6%);filter:brightness(3)}40%,80%{transform:translateX(6%)}}
 .faint{transition:transform .6s,opacity .6s;transform:translateY(30%);opacity:0}
-.dmg{position:absolute;font-family:"Black Han Sans";font-size:32px;color:#fff;text-shadow:0 3px 0 #000,0 0 8px #000;pointer-events:none;animation:dmg 1s forwards;z-index:4;white-space:nowrap}
+.dmg{position:absolute;font-family:"Black Han Sans","Arial Black",sans-serif;font-size:32px;color:#fff;text-shadow:0 3px 0 #000,0 0 8px #000;pointer-events:none;animation:dmg 1s forwards;z-index:4;white-space:nowrap}
 @keyframes dmg{to{transform:translateY(-50px);opacity:0}}
 .fx{position:absolute;width:30%;aspect-ratio:1;border-radius:50%;pointer-events:none;animation:fx .55s forwards;z-index:3}
 @keyframes fx{0%{transform:translate(-50%,-50%) scale(.2);opacity:1}100%{transform:translate(-50%,-50%) scale(1.6);opacity:0}}
@@ -196,7 +196,7 @@ input.nm:focus{outline:none;border-color:var(--amber)}
 .shop .ic svg{width:100%;height:auto;display:block}
 .shop h3{font-size:20px}.shop small{color:var(--mute);font-size:14px}
 .shopic{width:90px;margin:0 auto}.shopic svg{width:100%;height:auto;display:block}.buy.poor{background:#3a3a30;color:#9a9a80;box-shadow:0 3px 0 #111}
-.buy{background:var(--amber);color:#111;border-radius:10px;padding:10px 12px;font-family:"Black Han Sans";font-size:17px;box-shadow:0 3px 0 #8a6000}
+.buy{background:var(--amber);color:#111;border-radius:10px;padding:10px 12px;font-family:"Black Han Sans","Arial Black",sans-serif;font-size:17px;box-shadow:0 3px 0 #8a6000}
 </style>
 <script type="module">
 const V="10.12.2",B="https://www.gstatic.com/firebasejs/"+V+"/";
@@ -445,7 +445,7 @@ body.infield #app{padding:0;max-width:none}
 .fwrap canvas{display:block;touch-action:none}
 .fh{position:absolute;left:10px;right:10px;top:calc(8px + env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}
 .fh>*{pointer-events:auto}
-.mapbtn{background:rgba(8,12,10,.85);border:2px solid var(--line);border-radius:12px;padding:4px 12px 6px;font-family:"Black Han Sans";font-size:18px;display:flex;flex-direction:column;align-items:flex-start}
+.mapbtn{background:rgba(8,12,10,.85);border:2px solid var(--line);border-radius:12px;padding:4px 12px 6px;font-family:"Black Han Sans","Arial Black",sans-serif;font-size:18px;display:flex;flex-direction:column;align-items:flex-start}
 .mapbtn .s{height:5px;width:100%;margin-bottom:3px}
 .fr{display:flex;gap:6px}.ballp{font-size:15px}
 .fq{position:absolute;right:10px;top:calc(54px + env(safe-area-inset-top));background:rgba(8,12,10,.8);border-radius:10px;padding:4px 10px;font-size:14px;width:130px;pointer-events:none}
@@ -459,19 +459,19 @@ body.infield #app{padding:0;max-width:none}
 .bossbar{position:absolute;left:50%;transform:translateX(-50%);top:calc(156px + env(safe-area-inset-top));width:min(70%,320px);background:rgba(8,12,10,.85);border:2px solid var(--red);border-radius:10px;padding:4px 10px 6px;text-align:center;font-size:15px;pointer-events:none}
 .bossbar[hidden]{display:none}.bossbar b{font-weight:400;color:#ffb0a8}
 .bossbar div{height:10px;background:#2a2a2a;border-radius:9px;overflow:hidden;margin-top:3px}.bossbar i{display:block;height:100%;background:linear-gradient(90deg,#ff3b2e,#ff8a3a);transition:width .2s}
-.sk{position:absolute;right:14px;bottom:16px;width:84px;height:84px;border-radius:50%;background:#2a2a2a;border:4px solid #555;overflow:hidden;color:#999;font-family:"Black Han Sans";font-size:18px}
+.sk{position:absolute;right:14px;bottom:16px;width:84px;height:84px;border-radius:50%;background:#2a2a2a;border:4px solid #555;overflow:hidden;color:#999;font-family:"Black Han Sans","Arial Black",sans-serif;font-size:18px}
 .sk i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#f2a900,#e63b2e);opacity:.55}
 .sk span{position:relative;z-index:1}
 .sk.ready{border-color:#ffd23f;color:#fff;box-shadow:0 0 18px #f2a900;animation:pulse2 .8s infinite alternate}
 .sk.ready i{opacity:1}
 @keyframes pulse2{to{transform:scale(1.07)}}
 .br{position:absolute;right:108px;bottom:22px;width:62px;height:62px;border-radius:50%;background:#7a1f1a;border:3px solid #c8303a;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
-.br b{font-family:"Black Han Sans";font-size:18px;font-weight:400}
+.br b{font-family:"Black Han Sans","Arial Black",sans-serif;font-size:18px;font-weight:400}
 .tip{position:absolute;left:50%;bottom:186px;transform:translateX(-50%);background:rgba(8,12,10,.85);border-radius:99px;padding:6px 16px;font-size:16px;white-space:nowrap;pointer-events:none;animation:up 1.2s ease-in-out infinite}
 .zm{position:absolute;right:16px;bottom:118px;display:flex;flex-direction:column;gap:6px}
 .zm button{width:46px;height:46px;border-radius:12px;background:rgba(8,12,10,.82);border:2px solid var(--line);font-size:26px;line-height:1;color:#fff}
 .au{position:absolute;right:12px;top:calc(104px + env(safe-area-inset-top));background:rgba(8,12,10,.85);border:2px solid var(--line);border-radius:12px;padding:6px 10px;display:flex;flex-direction:column;align-items:center;line-height:1.1;min-width:96px}
-.au b{font-weight:400;font-size:17px;font-family:"Black Han Sans"}.au small{font-size:11px;color:var(--mute)}
+.au b{font-weight:400;font-size:17px;font-family:"Black Han Sans","Arial Black",sans-serif}.au small{font-size:11px;color:var(--mute)}
 .au.on{border-color:#46e06a;background:#0f3a1c;box-shadow:0 0 12px rgba(70,224,106,.5)}.au.on b{color:#7aff9a}
 .lk{position:absolute;left:12px;bottom:16px;background:rgba(8,12,10,.85);border:2px solid var(--line);border-radius:12px;padding:6px 10px;display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
 .lk b{font-weight:400;font-size:16px}.lk small{font-size:12px;color:var(--mute)}
@@ -480,7 +480,7 @@ body.infield #app{padding:0;max-width:none}
 .plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
 .pcard{position:relative;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:8px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:2px}
 .pcard .dino,.pcard .egg{width:80%;height:auto;max-height:110px}
-.pcard b{font-family:"Black Han Sans";font-weight:400;font-size:22px}
+.pcard b{font-family:"Black Han Sans","Arial Black",sans-serif;font-weight:400;font-size:22px}
 .pcard small{color:var(--mute);font-size:14px}
 .pcard.add{border-style:dashed;justify-content:center;min-height:180px}
 .pcard .plus{font-size:48px;color:var(--amber);line-height:1}
@@ -491,14 +491,14 @@ body.infield #app{padding:0;max-width:none}
 textarea.code{width:100%;height:110px;font:13px/1.3 monospace;background:#0a0f0c;color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:8px;margin:8px 0;word-break:break-all;user-select:text;-webkit-user-select:text}
 input.nm,textarea{user-select:text;-webkit-user-select:text}
 .mq .mtag{display:inline-block;background:var(--amber);color:#1a1200;border-radius:99px;padding:2px 12px;font-size:15px}
-.mques{font-family:"Black Han Sans";font-size:34px;line-height:1.3;margin:10px 0 6px;color:#fff}
+.mques{font-family:"Black Han Sans","Arial Black",sans-serif;font-size:34px;line-height:1.3;margin:10px 0 6px;color:#fff}
 .mques b{color:var(--amber);font-weight:400}
 .mques:has(br){font-family:"Do Hyeon";font-size:22px}
 .mdots{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:6px 0 10px;align-items:center}
 .mdots i{width:18px;height:18px;border-radius:50%;background:#f2a900}.mdots i.b{background:#46e06a}.mdots i.x{background:transparent;border:2px dashed #e63b2e;position:relative}
 .mdots b{font-size:20px;color:#fff;margin:0 4px}
 .mch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
-.mans{background:#24302a;border:3px solid var(--line);border-radius:16px;padding:14px 4px;font-family:"Black Han Sans";font-size:30px;color:#fff}
+.mans{background:#24302a;border:3px solid var(--line);border-radius:16px;padding:14px 4px;font-family:"Black Han Sans","Arial Black",sans-serif;font-size:30px;color:#fff}
 .mch.wait .mans{opacity:.35}.mch .mans{transition:opacity .3s}
 .mans:active{transform:scale(.96)}.mans.ok{background:#2a7a3a;border-color:#46e06a}.mans.no{background:#7a2a22;border-color:#e63b2e}
 .mrow{display:grid;grid-template-columns:36px 1fr auto;gap:8px;align-items:center;background:#0f1612;border:2px solid var(--line);border-radius:12px;padding:10px;text-align:left}
@@ -518,8 +518,8 @@ input.nm,textarea{user-select:text;-webkit-user-select:text}
 .gf{background:linear-gradient(90deg,#e8833a,#f2c94a)}.gj{background:linear-gradient(90deg,#ff7ab0,#ffb3d6)}
 .mood{font-size:15px;margin:4px 0 0}.mood.good{color:#7be08a}.mood.bad{color:#ff8a7a}
 .fav{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:3px;margin:2px 0 6px}.fav svg{width:20px;height:20px}
-.feed{background:var(--amber);color:#1a1200;border-radius:10px;padding:8px 14px;font-family:"Black Han Sans";font-size:17px;box-shadow:0 3px 0 #8a6000}
-.ftxt{position:absolute;left:8px;right:8px;top:-6px;text-align:center;font-family:"Black Han Sans";font-size:18px;text-shadow:0 2px 0 #000;pointer-events:none;animation:up 1.5s forwards}
+.feed{background:var(--amber);color:#1a1200;border-radius:10px;padding:8px 14px;font-family:"Black Han Sans","Arial Black",sans-serif;font-size:17px;box-shadow:0 3px 0 #8a6000}
+.ftxt{position:absolute;left:8px;right:8px;top:-6px;text-align:center;font-family:"Black Han Sans","Arial Black",sans-serif;font-size:18px;text-shadow:0 2px 0 #000;pointer-events:none;animation:up 1.5s forwards}
 @keyframes up{from{transform:translateY(10px);opacity:0}15%{opacity:1}to{transform:translateY(-30px);opacity:0}}
 .heart{position:absolute;bottom:30px;color:#ff6fa8;font-style:normal;font-size:22px;pointer-events:none;animation:hup 1.4s forwards;opacity:0}
 @keyframes hup{from{transform:translateY(0) scale(.6);opacity:1}to{transform:translateY(-70px) scale(1.2);opacity:0}}
@@ -533,11 +533,11 @@ input.nm,textarea{user-select:text;-webkit-user-select:text}
 .zrow{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin:10px 0;font-size:14px;color:var(--mute)}.zrow input{width:100%;accent-color:var(--amber)}
 .pav{display:flex;align-items:flex-end;justify-content:center;width:100%}.pav .avatar{width:44%}.pav .dph,.pav svg:not(.avatar){width:56%}
 .hg{color:#ff8a7a;font-style:normal}
-.toast{position:fixed;left:50%;top:30%;transform:translateX(-50%);background:var(--amber);color:#1a1200;font-family:"Black Han Sans";font-size:24px;padding:12px 22px;border-radius:16px;z-index:50;white-space:nowrap;animation:up 2s forwards;box-shadow:0 6px 0 #8a6000}
+.toast{position:fixed;left:50%;top:30%;transform:translateX(-50%);background:var(--amber);color:#1a1200;font-family:"Black Han Sans","Arial Black",sans-serif;font-size:24px;padding:12px 22px;border-radius:16px;z-index:50;white-space:nowrap;animation:up 2s forwards;box-shadow:0 6px 0 #8a6000}
 
 .dtop{position:sticky;top:0;z-index:5;background:linear-gradient(#0c110e 88%,rgba(12,17,14,0));padding:6px 0 10px;margin:0 -4px}
 .dtop .dpic{display:flex;justify-content:center}.dtop .avatar.big{max-width:170px}
-.dice{position:absolute;right:6px;top:10px;background:var(--card);border:2px solid var(--amber);color:var(--amber);border-radius:14px;padding:8px 14px;font-family:"Black Han Sans";font-size:18px}
+.dice{position:absolute;right:6px;top:10px;background:var(--card);border:2px solid var(--amber);color:var(--amber);border-radius:14px;padding:8px 14px;font-family:"Black Han Sans","Arial Black",sans-serif;font-size:18px}
 .dtabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:6px}
 .dtabs button{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 2px;font-size:17px}
 .dtabs button[aria-current=true]{border-color:var(--amber);color:var(--amber);background:#2a2614}
@@ -559,12 +559,17 @@ input.nm,textarea{user-select:text;-webkit-user-select:text}
 .grade.g4{font-size:50px}.grade.g0{font-size:36px}
 @keyframes gpop{0%{transform:scale(.3);opacity:0}15%{transform:scale(1.25);opacity:1}25%{transform:scale(1)}80%{opacity:1}100%{transform:translateY(-30px);opacity:0}}
 .sk span em{display:block;font-style:normal;font-size:10px;line-height:1.1;max-width:74px;margin:2px auto 0;opacity:.9}
-.dinfo{max-width:220px;margin:0 auto}.istat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.istat div{background:#0f1612;border:2px solid var(--line);border-radius:12px;padding:6px 2px}.istat b{display:block;font-family:"Black Han Sans";font-weight:400;font-size:20px;color:var(--amber)}.istat small{color:var(--mute);font-size:12px}
+.dinfo{max-width:220px;margin:0 auto}.istat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.istat div{background:#0f1612;border:2px solid var(--line);border-radius:12px;padding:6px 2px}.istat b{display:block;font-family:"Black Han Sans","Arial Black",sans-serif;font-weight:400;font-size:20px;color:var(--amber)}.istat small{color:var(--mute);font-size:12px}
 .gev{background:linear-gradient(90deg,#f2a900,#ffe066)}
-.iskill{border:2px solid;border-radius:14px;padding:8px 10px;margin:10px 0;background:#0f1612}.iskill small{color:var(--mute);font-size:13px;display:block}.iskill b{font-family:"Black Han Sans";font-weight:400;font-size:24px}.iskill p{margin:4px 0}
+.iskill{border:2px solid;border-radius:14px;padding:8px 10px;margin:10px 0;background:#0f1612}.iskill small{color:var(--mute);font-size:13px;display:block}.iskill b{font-family:"Black Han Sans","Arial Black",sans-serif;font-weight:400;font-size:24px}.iskill p{margin:4px 0}
 .ifact{text-align:left;background:#0f1612;border-radius:12px;padding:10px 12px;font-size:16px;line-height:1.5}
-.skrow{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;align-items:center;background:var(--card);border:2px solid var(--line);border-left-width:6px;border-radius:14px;padding:6px 10px 6px 4px}.skrow b{font-family:"Black Han Sans";font-weight:400;font-size:19px}.skrow small{color:var(--mute);margin-left:6px;font-size:13px}.skrow p{margin:2px 0 0;font-size:14px}.skrow.no{opacity:.55}.skrow.no .dino{filter:brightness(0) opacity(.5)}
+.skrow{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;align-items:center;background:var(--card);border:2px solid var(--line);border-left-width:6px;border-radius:14px;padding:6px 10px 6px 4px}.skrow b{font-family:"Black Han Sans","Arial Black",sans-serif;font-weight:400;font-size:19px}.skrow small{color:var(--mute);margin-left:6px;font-size:13px}.skrow p{margin:2px 0 0;font-size:14px}.skrow.no{opacity:.55}.skrow.no .dino{filter:brightness(0) opacity(.5)}
 .tabs2.t3{grid-template-columns:repeat(3,1fr)}
+.mean{color:var(--mute);margin:2px 0 8px}.mean b{color:var(--ink);font-weight:400}
+.chips2{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}.chips2 span{background:#2a3a30;border-radius:99px;padding:4px 12px;font-size:14px;color:#fff}
+.dexgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0;text-align:left}.dexgrid div{background:#0f1612;border:2px solid var(--line);border-radius:12px;padding:8px 10px}.dexgrid small{display:block;color:var(--mute);font-size:12px}.dexgrid b{font-weight:400;font-size:15px;line-height:1.3}
+.sizecmp{background:#0f1612;border-radius:12px;padding:10px;margin:8px 0}.srow{display:grid;grid-template-columns:64px 1fr 44px;gap:6px;align-items:center;font-size:13px;color:var(--mute);margin:4px 0}.srow div{height:14px;background:#1d2620;border-radius:99px;overflow:hidden}.srow i{display:block;height:100%;border-radius:99px}.srow b{color:var(--ink);font-weight:400;text-align:right}
+.facts{text-align:left;margin:4px 0 8px;padding-left:20px;line-height:1.55}.facts li{margin:4px 0}
 </style>
 <script>
 {
@@ -1516,7 +1521,7 @@ document.addEventListener('click',e=>{
  else if(d.info){tone(600,.05);dinoInfo(+d.info)}
  else if(d.lead){const j=+d.lead;S.mons.unshift(...S.mons.splice(j,1));save();tone(600,.06);unpop();viewTeam();floatMsg('새 대장이에요!')}
  else if(d.toteam){const j=+d.toteam;const m=S.mons.splice(j,1)[0];S.mons.splice(TEAM-1,0,m);save();tone(600,.06);unpop();viewTeam();floatMsg('팀에 들어왔어요!')}
- else if(d.dex)dexInfo(d.dex);
+ else if(d.dex)dexPage(d.dex);
  else if(d.pick){const i=+d.pick;if(lab.includes(i))lab[lab.indexOf(i)]=null;else if(lab[0]==null)lab[0]=i;else lab[1]=i;tone(600,.05);viewLab()}
  else if(d.slot){lab[+d.slot]=null;viewLab()}
  else if('mix' in d)mixLab();
@@ -1964,12 +1969,106 @@ function dinoInfo(i){
  <p class="fav" style="justify-content:center">좋아하는 먹이: ${FOODS.find(f=>f.k===fv).ic}${foodN(fv)}</p>
  <p class="ifact">${about}</p>
  <div class="prow">${i!==0?`<button class="btn" data-lead="${i}">대장으로 정하기</button>`:''}${i>=TEAM?`<button class="btn sub" data-toteam="${i}">팀에 넣기</button>`:''}</div>
- <button class="btn sub" data-close style="margin-top:10px">닫기</button>`);
+ <button class="btn sub" data-todex="${m.sp}" style="margin-top:10px">도감에서 더 알아보기</button><button class="btn sub" data-close style="margin-top:10px">닫기</button>`);
 }
 function skillDex(){
  const keys=[...Object.keys(SPEC),'lego'];
  return `<p class="note left">공룡을 잡으면 그 공룡의 필살기가 열려요 · ${keys.filter(k=>S.dex[k]>1).length}/${keys.length}</p><div class="list">${keys.map(k=>{const got=S.dex[k]>1,sk=skOf({sp:k});return `<div class="skrow${got?'':' no'}" style="border-left-color:${got?sk.c:'#333'}">${dino({sp:k,st:2})}<div><b style="color:${got?sk.c:'#777'}">${got?sk.n:'???'}</b><small>${got?(k==='lego'?LEG:SPEC[k].n):'아직 못 잡은 공룡'}</small><p>${got?sk.d:''}</p></div></div>`}).join('')}</div>`;
 }
+
+/* ---------- 공룡 백과 (도감) ---------- */
+/* len: 몸길이(m, 익룡은 날개 폭), kg: 몸무게 글, era/ago/where/diet/kind/mean/facts */
+const INFO={
+ rex:{kind:'공룡',era:'백악기 후기',ago:'약 6800만 ~ 6600만 년 전',where:'북아메리카 (미국, 캐나다)',diet:'육식',len:12,kg:'약 8톤',mean:'폭군 도마뱀 왕',facts:['무는 힘이 지금까지 알려진 육지 동물 중 가장 세요.','팔은 아주 짧지만 근육이 튼튼했어요.','냄새를 아주 잘 맡았어요.']},
+ raptor:{kind:'공룡',era:'백악기 후기',ago:'약 7500만 ~ 7100만 년 전',where:'몽골',diet:'육식',len:2,kg:'약 15kg',mean:'날쌘 도둑',facts:['진짜 벨로키랍토르는 칠면조만 했어요. 영화보다 훨씬 작아요!','몸에 깃털이 있었어요.','뒷발에 낫처럼 휜 큰 발톱이 있었어요.']},
+ ptera:{kind:'익룡 (하늘을 나는 파충류)',era:'백악기 후기',ago:'약 8600만 ~ 8400만 년 전',where:'북아메리카',diet:'물고기',len:6,lenName:'날개 폭',kg:'약 25kg',mean:'이빨 없는 날개',facts:['공룡이 아니라 공룡과 같은 시대에 살던 익룡이에요.','이빨 없는 긴 부리로 물고기를 잡았어요.','머리 뒤에 긴 볏이 있었어요.']},
+ mosa:{kind:'해양 파충류 (바다 도마뱀)',era:'백악기 후기',ago:'약 8200만 ~ 6600만 년 전',where:'전 세계의 바다',diet:'물고기, 거북, 다른 바다 동물',len:13,kg:'약 10톤',mean:'뫼즈강의 도마뱀',facts:['공룡이 아니라 바다에 살던 커다란 도마뱀이에요.','입천장에도 이빨이 있어서 먹이를 놓치지 않았어요.','처음 발견된 곳이 네덜란드의 뫼즈강 근처예요.']},
+ trike:{kind:'공룡',era:'백악기 후기',ago:'약 6800만 ~ 6600만 년 전',where:'북아메리카',diet:'초식',len:9,kg:'약 6톤',mean:'세 개의 뿔이 달린 얼굴',facts:['뿔 두 개는 1m나 될 만큼 길었어요.','티라노와 같은 시대, 같은 곳에 살았어요.','머리뼈가 아주 커서 몸길이의 3분의 1이나 됐어요.']},
+ stego:{kind:'공룡',era:'쥐라기 후기',ago:'약 1억 5500만 ~ 1억 5000만 년 전',where:'북아메리카, 포르투갈',diet:'초식',len:9,kg:'약 5톤',mean:'지붕 도마뱀',facts:['몸은 버스만큼 큰데 뇌는 호두만큼 작았어요.','꼬리 끝에 뾰족한 가시가 4개 있었어요.','등의 판은 몸의 온도를 조절하는 데 썼을 수도 있어요.']},
+ ankylo:{kind:'공룡',era:'백악기 후기',ago:'약 6800만 ~ 6600만 년 전',where:'북아메리카',diet:'초식',len:7,kg:'약 5톤',mean:'붙어 있는 도마뱀',facts:['온몸이 뼈로 된 갑옷으로 덮여 있었어요.','꼬리 끝 곤봉으로 적의 다리를 휘둘러 쳤어요.','눈꺼풀까지 뼈로 덮여 있었어요.']},
+ pachy:{kind:'공룡',era:'백악기 후기',ago:'약 6800만 ~ 6600만 년 전',where:'북아메리카',diet:'초식',len:5,kg:'약 400kg',mean:'두꺼운 머리 도마뱀',facts:['머리뼈 두께가 25cm나 됐어요.','머리 둘레에 작은 뿔과 혹이 나 있었어요.','두 발로 걸었어요.']},
+ spino:{kind:'공룡',era:'백악기 중기',ago:'약 9900만 ~ 9300만 년 전',where:'북아프리카 (이집트, 모로코)',diet:'물고기',len:15,kg:'약 7톤',mean:'가시 도마뱀',facts:['티라노보다도 몸이 더 길었어요.','등에 돛처럼 큰 지느러미가 있었어요.','물속에서 헤엄치며 물고기를 잡았어요.']},
+ para:{kind:'공룡',era:'백악기 후기',ago:'약 7700만 ~ 7300만 년 전',where:'북아메리카',diet:'초식',len:10,kg:'약 2.5톤',mean:'볏 달린 도마뱀 비슷한 것',facts:['머리의 긴 볏 속이 비어 있어서 나팔처럼 소리를 냈어요.','무리를 지어 살았어요.','오리처럼 넓적한 부리가 있었어요.']},
+ brachio:{kind:'공룡',era:'쥐라기 후기',ago:'약 1억 5400만 ~ 1억 5300만 년 전',where:'북아메리카',diet:'초식',len:22,kg:'약 40톤',mean:'팔 도마뱀',facts:['앞다리가 뒷다리보다 길어서 이런 이름이 붙었어요.','고개를 들면 4층 건물만큼 높았어요.','하루에 수백 kg의 나뭇잎을 먹었어요.']},
+ diplo:{kind:'공룡',era:'쥐라기 후기',ago:'약 1억 5400만 ~ 1억 5200만 년 전',where:'북아메리카',diet:'초식',len:26,kg:'약 15톤',mean:'두 개의 기둥',facts:['아주 긴 공룡 중 하나예요.','채찍 같은 꼬리를 휘두르면 큰 소리가 났을 거예요.','이빨이 연필처럼 앞쪽에만 나 있었어요.']},
+ allo:{kind:'공룡',era:'쥐라기 후기',ago:'약 1억 5500만 ~ 1억 4500만 년 전',where:'북아메리카, 포르투갈',diet:'육식',len:9,kg:'약 2톤',mean:'다른 도마뱀',facts:['쥐라기에서 가장 무서운 사냥꾼이었어요.','눈 위에 작은 뿔이 있었어요.','스테고사우루스와 싸운 흔적이 화석으로 남아 있어요.']},
+ carno:{kind:'공룡',era:'백악기 후기',ago:'약 7200만 ~ 6900만 년 전',where:'남아메리카 (아르헨티나)',diet:'육식',len:8,kg:'약 1.5톤',mean:'고기 먹는 황소',facts:['눈 위에 황소 같은 뿔이 두 개 있었어요.','팔이 티라노보다 더 짧았어요.','아주 빠르게 달렸을 거예요.']},
+ baryo:{kind:'공룡',era:'백악기 전기',ago:'약 1억 3000만 ~ 1억 2500만 년 전',where:'영국',diet:'물고기',len:9,kg:'약 1.7톤',mean:'무거운 발톱',facts:['엄지에 30cm나 되는 큰 발톱이 있었어요.','배 속에서 물고기 비늘 화석이 발견됐어요.','악어처럼 길쭉한 주둥이가 있었어요.']},
+ dilo:{kind:'공룡',era:'쥐라기 전기',ago:'약 1억 9300만 년 전',where:'북아메리카',diet:'육식',len:7,kg:'약 400kg',mean:'볏이 두 개인 도마뱀',facts:['머리에 얇은 볏이 두 개 있었어요.','영화처럼 독을 뱉었다는 증거는 없어요. 게임 속 상상이에요!','쥐라기 초기의 큰 육식 공룡이에요.']},
+ giga:{kind:'공룡',era:'백악기 후기',ago:'약 9800만 ~ 9700만 년 전',where:'남아메리카 (아르헨티나)',diet:'육식',len:13,kg:'약 7톤',mean:'거대한 남쪽 도마뱀',facts:['티라노와 비슷하거나 조금 더 컸어요.','티라노보다 3000만 년쯤 먼저 살았어요.','이빨이 칼날처럼 얇고 날카로웠어요.']},
+ iguano:{kind:'공룡',era:'백악기 전기',ago:'약 1억 2600만 ~ 1억 2500만 년 전',where:'유럽 (벨기에, 영국)',diet:'초식',len:10,kg:'약 3톤',mean:'이구아나의 이빨',facts:['두 번째로 이름이 붙은 공룡이에요.','엄지에 뾰족한 가시가 있었어요.','처음엔 엄지 가시를 코뿔로 잘못 알았대요.']},
+ kentro:{kind:'공룡',era:'쥐라기 후기',ago:'약 1억 5200만 년 전',where:'아프리카 (탄자니아)',diet:'초식',len:5,kg:'약 1톤',mean:'뾰족한 도마뱀',facts:['스테고사우루스의 친척이에요.','등 뒤쪽부터 꼬리까지 긴 가시가 줄지어 있었어요.','어깨에도 큰 가시가 있었어요.']},
+ styra:{kind:'공룡',era:'백악기 후기',ago:'약 7500만 년 전',where:'북아메리카 (캐나다)',diet:'초식',len:6,kg:'약 2.7톤',mean:'가시 도마뱀',facts:['목 뒤 프릴에 긴 가시가 여러 개 있었어요.','코에 커다란 뿔이 하나 있었어요.','트리케라톱스의 친척이에요.']},
+ proto:{kind:'공룡',era:'백악기 후기',ago:'약 7500만 ~ 7100만 년 전',where:'몽골',diet:'초식',len:2,kg:'약 80kg',mean:'첫 번째 뿔 달린 얼굴',facts:['양만 한 크기였어요.','화석이 아주 많이 발견돼서 아기부터 어른까지 모습을 알 수 있어요.','앵무새 같은 부리가 있었어요.']},
+ galli:{kind:'공룡',era:'백악기 후기',ago:'약 7000만 년 전',where:'몽골',diet:'잡식',len:6,kg:'약 400kg',mean:'닭 흉내쟁이',facts:['타조처럼 아주 빨리 달렸어요.','이빨 없는 부리가 있었어요.','목과 다리가 길었어요.']},
+ theri:{kind:'공룡',era:'백악기 후기',ago:'약 7000만 년 전',where:'몽골',diet:'초식',len:10,kg:'약 5톤',mean:'낫 도마뱀',facts:['손톱이 50cm가 넘을 만큼 길었어요.','무서운 발톱을 가졌지만 풀을 먹었어요.','몸에 깃털이 있었을 거예요.']},
+ quetz:{kind:'익룡 (하늘을 나는 파충류)',era:'백악기 후기',ago:'약 6800만 ~ 6600만 년 전',where:'북아메리카 (미국)',diet:'육식 (작은 동물)',len:11,lenName:'날개 폭',kg:'약 200kg',mean:'깃털 달린 뱀 신, 케찰코아틀',facts:['하늘을 날았던 동물 중 가장 큰 편이에요.','땅에 서면 기린만큼 키가 컸어요.','땅을 걸어 다니며 작은 동물을 잡아먹었어요.']},
+ elasmo:{kind:'해양 파충류 (수장룡)',era:'백악기 후기',ago:'약 8000만 년 전',where:'북아메리카의 바다',diet:'물고기',len:10,kg:'약 2톤',mean:'얇은 판 도마뱀',facts:['목 길이만 7m나 됐어요.','목뼈가 70개가 넘었어요.','지느러미 네 개로 헤엄쳤어요.']},
+ edmonto:{kind:'공룡',era:'백악기 후기',ago:'약 7300만 ~ 6600만 년 전',where:'북아메리카',diet:'초식',len:12,kg:'약 4톤',mean:'에드먼턴의 도마뱀',facts:['입안에 이빨이 1000개 넘게 있었어요.','오리처럼 넓적한 부리가 있었어요.','큰 무리를 지어 다녔어요.']},
+ coryth:{kind:'공룡',era:'백악기 후기',ago:'약 7700만 ~ 7500만 년 전',where:'북아메리카 (캐나다)',diet:'초식',len:9,kg:'약 3톤',mean:'헬멧 도마뱀',facts:['머리에 헬멧 같은 둥근 볏이 있었어요.','볏 속 관으로 소리를 냈어요.','피부 무늬 화석까지 남아 있어요.']},
+ ovi:{kind:'공룡',era:'백악기 후기',ago:'약 7500만 년 전',where:'몽골',diet:'잡식',len:2,kg:'약 30kg',mean:'알 도둑',facts:['알을 훔치는 줄 알고 이런 이름이 붙었지만, 사실은 자기 알을 품고 있었어요!','새처럼 알을 품었어요.','이빨 없는 부리가 있었어요.']},
+ micro:{kind:'공룡',era:'백악기 전기',ago:'약 1억 2000만 년 전',where:'중국',diet:'육식 (작은 동물)',len:1,kg:'약 1kg',mean:'작은 도둑',facts:['팔과 다리 모두에 날개 깃털이 있었어요.','가장 작은 공룡 중 하나예요. 까마귀만 했어요.','깃털이 무지갯빛 검은색이었어요.']},
+ maia:{kind:'공룡',era:'백악기 후기',ago:'약 7700만 년 전',where:'북아메리카 (미국)',diet:'초식',len:9,kg:'약 3톤',mean:'좋은 엄마 도마뱀',facts:['둥지에서 새끼를 돌본 흔적이 발견됐어요.','한 둥지에 알이 30~40개나 있었어요.','무리를 지어 둥지를 만들었어요.']},
+ deino:{kind:'공룡',era:'백악기 전기',ago:'약 1억 1500만 ~ 1억 800만 년 전',where:'북아메리카',diet:'육식',len:3,kg:'약 70kg',mean:'무서운 발톱',facts:['뒷발에 13cm나 되는 낫 발톱이 있었어요.','영화 속 랩터는 사실 데이노니쿠스 모습에 더 가까워요.','몸에 깃털이 있었어요.']},
+ cerato:{kind:'공룡',era:'쥐라기 후기',ago:'약 1억 5300만 ~ 1억 4800만 년 전',where:'북아메리카, 포르투갈',diet:'육식',len:6,kg:'약 1톤',mean:'뿔 도마뱀',facts:['코 위에 칼날 같은 뿔이 있었어요.','등에 작은 뼈 판이 한 줄로 있었어요.','이빨이 아주 길었어요.']},
+ apato:{kind:'공룡',era:'쥐라기 후기',ago:'약 1억 5200만 ~ 1억 5100만 년 전',where:'북아메리카',diet:'초식',len:22,kg:'약 20톤',mean:'속이는 도마뱀',facts:['뼈가 다른 동물과 헷갈려서 이런 이름이 붙었어요.','목이 아주 굵고 튼튼했어요.','예전에는 브론토사우루스와 같은 공룡으로 생각했어요.']},
+ amarga:{kind:'공룡',era:'백악기 전기',ago:'약 1억 2900만 ~ 1억 2200만 년 전',where:'남아메리카 (아르헨티나)',diet:'초식',len:10,kg:'약 2.6톤',mean:'라 아마르가의 도마뱀',facts:['목에 긴 가시가 두 줄로 나 있었어요.','목이 긴 공룡치고는 작은 편이에요.','가시 사이에 피부 막이 있었을 수도 있어요.']},
+ camara:{kind:'공룡',era:'쥐라기 후기',ago:'약 1억 5500만 ~ 1억 4500만 년 전',where:'북아메리카',diet:'초식',len:18,kg:'약 20톤',mean:'방이 있는 도마뱀',facts:['등뼈 속에 빈 공간이 있어서 몸이 가벼웠어요.','북아메리카에서 가장 흔하게 발견되는 목 긴 공룡이에요.','머리가 짧고 뭉툭했어요.']},
+ niger:{kind:'공룡',era:'백악기 중기',ago:'약 1억 1500만 ~ 1억 500만 년 전',where:'아프리카 (니제르)',diet:'초식',len:9,kg:'약 4톤',mean:'니제르의 도마뱀',facts:['입이 진공청소기처럼 넓적했어요.','이빨이 500개 넘게 있었어요.','이빨이 닳으면 2주쯤마다 새 이빨이 났어요.']},
+ salta:{kind:'공룡',era:'백악기 후기',ago:'약 7000만 년 전',where:'남아메리카 (아르헨티나)',diet:'초식',len:12,kg:'약 7톤',mean:'살타의 도마뱀',facts:['목 긴 공룡인데 등에 뼈 갑옷이 있었어요.','목 긴 공룡 중에서는 작은 편이에요.','알 둥지가 아주 많이 발견됐어요.']},
+ lego:{kind:'전설의 하이브리드',era:'상상 속 시대',ago:'지금 이 순간!',where:'우리 집 레고 상자',diet:'모든 것 (쿠키를 제일 좋아해요)',len:15,kg:'비밀',mean:'우리 연구원이 직접 만든 공룡',facts:['연구원이 레고로 직접 만든 세상에 하나뿐인 공룡이에요.','날개와 뿔을 모두 가진 전설의 하이브리드예요.','첫 번째 맵을 정복하면 나타나요.']}
+};
+const ERA_C={'트라이아스기':'#c0603a','쥐라기':'#3a9a5a','백악기':'#3a6ad6'};
+const eraColor=e=>{for(const k in ERA_C)if(e.startsWith(k))return ERA_C[k];return '#8a5ad6'};
+function sizeBar(k){
+ const I=INFO[k];if(!I||!I.len)return '';const kid=1.3,max=Math.max(I.len,kid)*1.05,pct=v=>Math.max(3,v/max*100);
+ const n=Math.round(I.len/kid);
+ return `<div class="sizecmp"><div class="srow"><span>${I.lenName||'몸길이'}</span><div><i style="width:${pct(I.len)}%;background:${eraColor(I.era)}"></i></div><b>${I.len}m</b></div>
+ <div class="srow"><span>어린이 키</span><div><i style="width:${pct(kid)}%;background:#ffd23f"></i></div><b>1.3m</b></div>
+ <p class="note">${I.lenName||'몸길이'} ${I.len}m는 어린이 약 <b class="gold">${n}명</b>을 나란히 눕힌 길이예요</p></div>`;
+}
+function dexPage(k){
+ const v=S.dex[k]||0,I=INFO[k],nm=k==='lego'?LEG:SPEC[k].n,sk=skOf({sp:k});
+ if(!v){pop(`<div class="sil">${dino({sp:k,st:2})}</div><h2>???</h2><p>아직 만나지 못한 공룡이에요.<br>필드를 돌아다니며 찾아봐요!</p><p class="note">힌트: ${I?I.era+'에 살았어요':''}</p><button class="btn" data-close>닫기</button>`);return}
+ const got=v>1;
+ pop(`<div class="${got?'':'sil'} dinfo">${dino({sp:k,st:got?5:2,shiny:!!S.dex[k+'*']})}</div>
+ <h2>${nm}</h2><p class="mean">이름 뜻: <b>${I.mean}</b></p>
+ <div class="chips2"><span style="background:${eraColor(I.era)}">${I.era}</span><span>${I.kind}</span><span>${I.diet}</span></div>
+ <div class="dexgrid"><div><small>언제 살았나요?</small><b>${I.ago}</b></div><div><small>어디에 살았나요?</small><b>${I.where}</b></div>
+ <div><small>${I.lenName||'몸길이'}</small><b>약 ${I.len}m</b></div><div><small>몸무게</small><b>${I.kg}</b></div></div>
+ ${sizeBar(k)}
+ ${got?`<h3 class="dlab">알고 있나요?</h3><ul class="facts">${[k==='lego'?null:SPEC[k].fact,...I.facts].filter(Boolean).map(f=>`<li>${f}</li>`).join('')}</ul>
+ <div class="iskill" style="border-color:${sk.c}"><small>필살기</small><b style="color:${sk.c}">${sk.n}</b><p>${sk.d}</p></div>`
+ :`<p class="note">아직 친구가 되지 못했어요. <b>잡으면</b> 재미있는 이야기와 필살기를 더 볼 수 있어요!</p>`}
+ <button class="btn" data-dexquiz="${k}">이 공룡으로 수학 퀴즈!</button>
+ <button class="btn sub" data-close style="margin-top:10px">닫기</button>`);
+}
+/* 공룡 숫자 수학 퀴즈 */
+function dexQuiz(k){
+ const pool=Object.keys(INFO).filter(x=>x!=='lego'&&x!==k&&INFO[x].len!==INFO[k].len&&INFO[x].len<=30);
+ const g=S.grade||1.5,A=INFO[k],an=k==='lego'?LEG:SPEC[k].n;
+ const o=pickA(pool),B=INFO[o],bn=SPEC[o].n;
+ const types=g>=2?['diff','sum','kids','diff','sum3']:['diff','sum','kids'];
+ const t=pickA(types);let q,ans,hint;
+ const big=A.len>=B.len?[an,A.len]:[bn,B.len],small=A.len>=B.len?[bn,B.len]:[an,A.len];
+ if(t==='diff'){q=`<b>${big[0]}</b>의 ${INFO[big[0]===an?k:o].lenName||'몸길이'}는 <b>${big[1]}m</b>, <b>${josa(small[0],'은','는')}</b> <b>${small[1]}m</b>예요.<br>${josa(big[0],'이','가')} 몇 m 더 길까요?`;ans=big[1]-small[1];hint=`큰 수에서 작은 수를 빼요: ${big[1]} - ${small[1]}`}
+ else if(t==='sum'){q=`<b>${an}</b>(${A.len}m)와 <b>${bn}</b>(${B.len}m)가 꼬리에 머리를 대고 한 줄로 섰어요.<br>모두 몇 m일까요?`;ans=A.len+B.len;hint=`두 수를 더해요: ${A.len} + ${B.len}`}
+ else if(t==='kids'){const c=pickA([2,3,4,5]);q=`<b>${an}</b> ${c}마리가 한 줄로 섰어요. 한 마리가 <b>${A.len}m</b>라면<br>모두 몇 m일까요?`;ans=A.len*c;hint=`${A.len}을 ${c}번 더해요: ${Array(c).fill(A.len).join(' + ')}`;if(A.len*c>60){q=`<b>${an}</b>(${A.len}m)와 <b>${bn}</b>(${B.len}m) 중<br>더 긴 공룡은 몇 m일까요?`;ans=Math.max(A.len,B.len);hint='두 수 중 더 큰 수를 골라요'}}
+ else{const C=INFO[pickA(pool.filter(x=>x!==o))];const cn=SPEC[Object.keys(INFO).find(x=>INFO[x]===C)].n;q=`<b>${an}</b>(${A.len}m), <b>${bn}</b>(${B.len}m), <b>${cn}</b>(${C.len}m)가 한 줄로 섰어요.<br>모두 몇 m일까요?`;ans=A.len+B.len+C.len;hint=`세 수를 차례로 더해요: ${A.len} + ${B.len} + ${C.len}`}
+ const opts=new Set([ans]);while(opts.size<4){const d=ans+pickA([-3,-2,-1,1,2,3,5,-5,10]);if(d>0)opts.add(d)}
+ const arr=[...opts].sort(()=>Math.random()-.5);
+ pop(`<div class="mq"><span class="mtag">공룡 수학</span><p class="mques" style="font-size:22px">${q}</p><div class="mch">${arr.map(v=>`<button class="mans" data-dqa="${v}" data-dqk="${k}" data-dqr="${ans}">${v}m</button>`).join('')}</div><p class="note" id="dqh"></p></div><button class="btn sub" data-close style="margin-top:6px">그만할래요</button>`);
+ $('#box').dataset.hint=hint;
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.dexquiz){tone(600,.05);dexQuiz(d.dexquiz)}
+ else if(d.dqa){const ok=+d.dqa===+d.dqr;document.querySelectorAll('[data-dqa]').forEach(b=>{b.disabled=true;if(+b.dataset.dqa===+d.dqr)b.classList.add('ok')});
+  if(ok){coinUp(10);save();tune([523,659,784,1047]);$('#dqh').innerHTML=`<b class="gold">정답! +10 코인</b>`}else{t.classList.add('no');tone(200,.25,'square');$('#dqh').innerHTML=`아깝다! 정답은 <b>${d.dqr}m</b><br>${$('#box').dataset.hint||''}`}
+  $('#box > [data-close]')?.remove();$('#box').insertAdjacentHTML('beforeend',`<button class="btn" data-dexquiz="${d.dqk}">한 문제 더!</button><button class="btn sub" data-dexback="${d.dqk}" style="margin-top:8px">도감으로</button>`)}
+ else if(d.dexback){dexPage(d.dexback)}
+ else if(d.todex){unpop();tab='dex';viewTeam();setTimeout(()=>dexPage(d.todex),50)}
+});
 
 window.dinoDebug=()=>({W,S,skill,spawnWild,spawnBoss,spawnTrainer,startCatch,throwBall,setRing:v=>{cancelAnimationFrame(raf);ringS=v},G:()=>G});
 const H=window.claude?.hot;H?.ready?H.ready(start):start(H?.data??{});
