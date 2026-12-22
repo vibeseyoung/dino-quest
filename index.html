@@ -189,6 +189,17 @@ input.nm:focus{outline:none;border-color:var(--amber)}
 .shopic{width:90px;margin:0 auto}.shopic svg{width:100%;height:auto;display:block}.buy.poor{background:#3a3a30;color:#9a9a80;box-shadow:0 3px 0 #111}
 .buy{background:var(--amber);color:#111;border-radius:10px;padding:10px 12px;font-family:"Black Han Sans";font-size:17px;box-shadow:0 3px 0 #8a6000}
 </style>
+<script type="module">
+const V="10.12.2",B="https://www.gstatic.com/firebasejs/"+V+"/";
+try{
+const [{initializeApp},A,FS]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js"),import(B+"firebase-firestore.js")]);
+const app=initializeApp({apiKey:"AIzaSyBdpZomVtYoIbuNGxCiQZvsANwCuojOvHI",authDomain:"dino-quest-818e8.firebaseapp.com",projectId:"dino-quest-818e8",storageBucket:"dino-quest-818e8.firebasestorage.app",messagingSenderId:"571052800787",appId:"1:571052800787:web:6c54829f96ba9e93c8f8e6"});
+const auth=A.getAuth(app);await A.setPersistence(auth,A.browserLocalPersistence);
+const db=FS.initializeFirestore(app,{localCache:FS.persistentLocalCache()});
+window.DQFB={auth,db,onAuthStateChanged:A.onAuthStateChanged,signIn:A.signInWithEmailAndPassword,createUser:A.createUserWithEmailAndPassword,signOut:A.signOut,doc:FS.doc,getDoc:FS.getDoc,setDoc:FS.setDoc,getDocs:FS.getDocs,collection:FS.collection,deleteDoc:FS.deleteDoc,arrayUnion:FS.arrayUnion};
+dispatchEvent(new Event("dqfb"));
+}catch(e){console.warn("firebase off",e)}
+</script>
 <script>
 /* ===== 공룡 그림 v2 (사실적 톤 · 6단계 · 하이브리드) ===== */
 const SPEC={
@@ -531,6 +542,10 @@ input.nm,textarea{user-select:text;-webkit-user-select:text}
 .outb{display:flex;align-items:center;gap:3px;background:var(--card);border:2px solid var(--line);border-radius:99px;padding:4px 10px;font-size:15px;color:var(--mute)}.outb svg{width:18px;height:18px}
 .backb{position:absolute;left:6px;top:10px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 12px;font-size:17px;color:var(--ink)}
 .backb2{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 14px;font-size:17px;color:var(--ink);margin-bottom:6px}
+
+.spin{width:44px;height:44px;margin:24px auto;border:5px solid var(--line);border-top-color:var(--amber);border-radius:50%;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.lgl{display:block;text-align:left;font-size:16px;color:var(--mute);margin-top:6px}.lin{margin-top:4px;font-size:20px;text-align:left}
+.acct{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;font-size:16px;color:var(--mute)}.acct b{color:var(--amber);font-weight:400}
 </style>
 <script>
 {
@@ -561,10 +576,10 @@ const BOSSN=5,TEAM=3,LEG='오라케노바티누스';
 const TRAINERS=['공룡 사냥꾼 지호','탐험가 하린','고생물학자 도윤','레인저 서아','발굴단장 민재','정글 가이드 유나'];
 let PID=null;const PKEY='dino-quest-players';
 const skey=()=>KEY+':'+PID;
-function save(){if(!PID||!S)return;try{localStorage.setItem(skey(),JSON.stringify(S));const P=players();const p=P.list.find(x=>x.id===PID);if(p){p.last=Date.now();savePlayers(P)}}catch(e){}}
+function save(){if(!PID||!S)return;try{S.t=Date.now();localStorage.setItem(skey(),JSON.stringify(S));cloudQ(PID);const P=players();const p=P.list.find(x=>x.id===PID);if(p){p.last=Date.now();savePlayers(P)}}catch(e){}}
 function load(){try{const t=localStorage.getItem(skey());if(t)return JSON.parse(t)}catch(e){}return null}
 function players(){try{const t=localStorage.getItem(PKEY);if(t)return JSON.parse(t)}catch(e){}return{list:[]}}
-function savePlayers(P){try{localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}}
+function savePlayers(P){try{localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}cloudQ()}
 function peek(id){try{const t=localStorage.getItem(KEY+':'+id);if(t)return JSON.parse(t)}catch(e){}return null}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function migrate(){const P=players();try{const old=localStorage.getItem(KEY);if(old&&!P.list.length){const id='p'+Date.now().toString(36);localStorage.setItem(KEY+':'+id,old);P.list.push({id,name:'연구원 1',pin:'',last:Date.now()});savePlayers(P);localStorage.removeItem(KEY)}}catch(e){}}
@@ -577,7 +592,7 @@ function viewPlayers(){
  <div class="plist">${P.list.map(p=>{const s=peek(p.id),lead=s&&s.mons&&s.mons[0];return `<button class="pcard" ${manage?`data-pdel="${p.id}"`:`data-player="${p.id}"`}>${s&&s.av?`<span class="pav">${avatarSVG(s.av)}${lead?dino(lead):''}</span>`:lead?dino(lead):egg('#9c7748',0)}<b>${esc(p.name)}</b><small>${lead?`공룡 ${s.mons.length}마리 · Lv.${lead.lv}`:'새 연구원'}${p.pin?' · 비밀번호':''}</small>${manage?'<span class="pdel">수정</span>':''}</button>`}).join('')}
  <button class="pcard add" data-newp><span class="plus">＋</span><b>새 연구원</b><small>가족·친구 추가</small></button></div>
  <div class="prow"><button class="btn sub" data-import>코드로 불러오기</button>${P.list.length?`<button class="btn sub" data-manage>${manage?'관리 끝':'연구원 관리'}</button>`:''}</div>
- <p class="note">기록은 이 기기에 연구원마다 따로 저장돼요.<br>다른 기기로 옮길 때는 [내 공룡 → 다른 기기로 옮기기]의 코드를 써요.</p>`;
+ ${UID?`<div class="acct"><span>계정 <b>${esc(ACC)}</b></span><button class="outb" data-acctout>로그아웃</button></div><p class="note">기록은 계정에 자동 저장돼요.<br>다른 기기에서도 같은 아이디로 로그인하면 이어서 할 수 있어요.</p>`:`<p class="note">기록은 이 기기에 연구원마다 따로 저장돼요.<br>다른 기기로 옮길 때는 [내 공룡 → 다른 기기로 옮기기]의 코드를 써요.</p>`}`;
 }
 function newPlayer(prefill){
  pop(`<h2>새 연구원</h2><p>이름(별명)을 적어 주세요</p><input class="nm" id="pn" maxlength="8" placeholder="예: 민준" aria-label="이름"><p style="margin-top:12px">비밀번호 4자리 <span class="note">(안 써도 돼요)</span></p><input class="nm" id="pp" inputmode="numeric" maxlength="4" placeholder="숫자 4자리" aria-label="비밀번호 숫자 4자리"><p class="note" id="perr"></p><button class="btn" data-mkp>만들기</button><button class="btn sub" data-close style="margin-top:10px">취소</button>`);
@@ -1343,7 +1358,7 @@ function viewLab(){
  const a=lab[0]!=null?S.mons[lab[0]]:null,b=lab[1]!=null?S.mons[lab[1]]:null;
  const ok=a&&b&&a.sp!=='lego'&&b.sp!=='lego'&&a.sp!==b.sp;
  const preview=ok?{sp:a.sp,sp2:b.sp,st:0}:null;
- app.innerHTML=top()+`<div class="lab"><div class="stripe"></div><h2 class="t">하이브리드 연구소</h2><p class="note">공룡 두 마리의 DNA를 합쳐 하이브리드 알을 만들어요. 부모 공룡은 그대로 남아요.</p>
+ app.innerHTML=top()+`<div class="lgl"><div class="stripe"></div><h2 class="t">하이브리드 연구소</h2><p class="note">공룡 두 마리의 DNA를 합쳐 하이브리드 알을 만들어요. 부모 공룡은 그대로 남아요.</p>
  <div class="slots">${slot(0)}<b class="plus">+</b>${slot(1)}</div>
  <div class="tube">${preview?`<div class="sil">${dino(preview)}</div><span>${SPEC[a.sp].s+SPEC[b.sp].s}</span>`:'<span>DNA를 넣어 주세요</span>'}</div>
  <button class="btn" data-mix ${ok&&S.coins>=LAB?'':'disabled'}>합성하기 · ${fmt(LAB)}코인</button>
@@ -1424,11 +1439,11 @@ document.addEventListener('click',e=>{
  else if(d.pdel){const p=players().list.find(x=>x.id===d.pdel);pop(`<h2>${esc(p?p.name:'')}</h2><div class="list"><button class="btn" data-pren="${d.pdel}">이름 바꾸기</button><button class="btn sub" data-ppin="${d.pdel}">비밀번호 바꾸기</button><button class="btn sub" data-pdelask="${d.pdel}" style="color:#ff8a7a">삭제하기</button></div><button class="btn sub" data-close style="margin-top:12px">닫기</button>`)}
  else if(d.pren)renameP(d.pren);
  else if(d.ppin)pinP(d.ppin);
- else if(d.saveren){const P=players(),p=P.list.find(x=>x.id===d.saveren),n=($('#rn').value||'').trim().slice(0,8);if(!n){$('#perr').textContent='이름을 적어 주세요';return}{const o=P.list.find(x=>x.name===n&&x.id!==p.id);if(o){const os=peek(o.id);if(os&&os.mons&&os.mons.length){$('#perr').textContent='같은 이름의 연구원이 있어요 (공룡 '+os.mons.length+'마리). 그 연구원을 먼저 지우거나 다른 이름을 써 주세요';return}P.list=P.list.filter(x=>x.id!==o.id);try{localStorage.removeItem(KEY+':'+o.id)}catch(e){}}}p.name=n;savePlayers(P);unpop();tune([660,880]);if(PID&&S&&view!=='players')viewTeam();else viewPlayers()}
+ else if(d.saveren){const P=players(),p=P.list.find(x=>x.id===d.saveren),n=($('#rn').value||'').trim().slice(0,8);if(!n){$('#perr').textContent='이름을 적어 주세요';return}{const o=P.list.find(x=>x.name===n&&x.id!==p.id);if(o){const os=peek(o.id);if(os&&os.mons&&os.mons.length){$('#perr').textContent='같은 이름의 연구원이 있어요 (공룡 '+os.mons.length+'마리). 그 연구원을 먼저 지우거나 다른 이름을 써 주세요';return}P.list=P.list.filter(x=>x.id!==o.id);cloudRm(o.id,true);try{localStorage.removeItem(KEY+':'+o.id)}catch(e){}}}p.name=n;savePlayers(P);unpop();tune([660,880]);if(PID&&S&&view!=='players')viewTeam();else viewPlayers()}
  else if(d.savepin){const P=players(),p=P.list.find(x=>x.id===d.savepin),v=($('#np').value||'').trim();if(v&&!/^\d{4}$/.test(v)){$('#perr').textContent='숫자 4자리로 적어 주세요';return}p.pin=v;savePlayers(P);unpop();tune([660,880]);viewPlayers()}
  else if(d.pdelask){const P=players(),p=P.list.find(x=>x.id===d.pdelask);pop(`<h2>${esc(p?p.name:'')} 삭제</h2><p>이 연구원의 공룡과 기록이 <b class="gold">모두 사라져요.</b> 되돌릴 수 없어요.</p><button class="btn" data-pdel2="${d.pdelask}" style="background:#e63b2e;color:#fff;box-shadow:0 5px 0 #7a1a12">삭제할래요</button><button class="btn sub" data-close style="margin-top:10px">취소</button>`)}
- else if(d.pdel2){const P=players();P.list=P.list.filter(x=>x.id!==d.pdel2);savePlayers(P);try{localStorage.removeItem(KEY+':'+d.pdel2)}catch(e){}unpop();viewPlayers()}
- else if('startback' in d){const id=PID,ps=id&&peek(id);if(id&&!(ps&&ps.mons&&ps.mons.length)){const P=players();P.list=P.list.filter(x=>x.id!==id);savePlayers(P);try{localStorage.removeItem(KEY+':'+id)}catch(e){}}PID=null;S=null;W=null;pick=null;viewPlayers()}
+ else if(d.pdel2){const P=players();P.list=P.list.filter(x=>x.id!==d.pdel2);cloudRm(d.pdel2,true);savePlayers(P);try{localStorage.removeItem(KEY+':'+d.pdel2)}catch(e){}unpop();viewPlayers()}
+ else if('startback' in d){const id=PID,ps=id&&peek(id);if(id&&!(ps&&ps.mons&&ps.mons.length)){const P=players();P.list=P.list.filter(x=>x.id!==id);cloudRm(id,true);savePlayers(P);try{localStorage.removeItem(KEY+':'+id)}catch(e){}}PID=null;S=null;W=null;pick=null;viewPlayers()}
  else if('newp' in d)newPlayer();
  else if('mkp' in d)makePlayer();
  else if(d.pinok){const p=players().list.find(x=>x.id===d.pinok);if(p&&$('#pin').value===p.pin){unpop();enter(p.id)}else{$('#perr').textContent='비밀번호가 달라요';tone(200,.2,'square')}}
@@ -1440,7 +1455,7 @@ document.addEventListener('click',e=>{
  else if('doimport' in d)doImport();
  else if('copy' in d){const ta=$('#code');try{navigator.clipboard.writeText(ta.value).then(()=>{$('#cmsg').textContent='복사했어요! 카톡이나 문자에 붙여 넣어 보내요.'},()=>{ta.select();$('#cmsg').textContent='코드를 길게 눌러 전체 선택 후 복사해 주세요.'})}catch(e){ta.select();$('#cmsg').textContent='코드를 길게 눌러 전체 선택 후 복사해 주세요.'}}
  else if('reset' in d)pop(`<h2>처음부터 다시 할까요?</h2><p>지금까지 모은 <b>공룡 ${S.mons.length}마리</b>와 <b>${fmt(S.coins)}코인</b>, 맵 기록이 <b class="gold">모두 사라져요.</b></p><p class="note">되돌릴 수 없어요</p><button class="btn" data-reset2 style="background:#e63b2e;color:#fff;box-shadow:0 5px 0 #7a1a12">네, 처음부터 할래요</button><button class="btn sub" data-close style="margin-top:10px">아니요</button>`);
- else if('reset2' in d){try{localStorage.removeItem(skey())}catch(e){}cancelAnimationFrame(raf2);document.body.classList.remove('infield');S=null;W=null;pick=null;unpop();view='field';viewStart()}
+ else if('reset2' in d){try{localStorage.removeItem(skey())}catch(e){}cloudRm(PID,false);cancelAnimationFrame(raf2);document.body.classList.remove('infield');S=null;W=null;pick=null;unpop();view='field';viewStart()}
  else if('toshop' in d){cancelAnimationFrame(raf);C=null;go('shop')}
  else if(d.map){const i=+d.map;unpop();if(i!==S.cur){S.cur=i;W=null;save()}go('field')}
  else if('skill' in d)skill();
@@ -1461,6 +1476,7 @@ document.addEventListener('click',e=>{
 });
 function start(h){
  migrate();
+ if(CLOUD_ON){startCloud();return}
  window.claude?.hot?.snapshot?.(()=>({pid:PID}));
  const P=players();
  if(h&&h.pid&&P.list.some(p=>p.id===h.pid)){const hs=peek(h.pid);if(hs&&hs.mons&&hs.mons.length){enter(h.pid);return}}
@@ -1717,6 +1733,96 @@ try{history.pushState({dq:1},'');addEventListener('popstate',()=>{try{history.pu
  if($('.dtop')){draft=null;viewCare();return}
  if(['team','lab','shop','care'].includes(view)&&$('#nav')&&!$('#nav').hidden){go('field');return}
 })}catch(e){}
+/* ---------- 계정 (Firebase) ---------- */
+const CLOUD_ON=/github\.io$/.test(location.hostname)||/[?&]cloud/.test(location.search);
+let UID=null,ACC='',pullBusy=false;
+const idOf=em=>(em||'').endsWith('@dinoquest.app')?em.split('@')[0]:em||'';
+const emailOf=id=>id.includes('@')?id:id+'@dinoquest.app';
+function fbReady(){return new Promise(r=>{if(window.DQFB)return r(window.DQFB);const t=setTimeout(()=>r(null),9000);addEventListener('dqfb',()=>{clearTimeout(t);r(window.DQFB)},{once:true})})}
+function gameKeys(){const k=[];for(let i=0;i<localStorage.length;i++){const n=localStorage.key(i);if(n===PKEY||n.startsWith(KEY+':'))k.push(n)}return k}
+function clearLocalGame(){try{gameKeys().forEach(k=>localStorage.removeItem(k))}catch(e){}}
+function loading(t){nav(false);app.innerHTML=`<div class="hero"><div class="stripe"></div><h1 class="t big">디노 퀘스트</h1><p class="sub">${t}</p><div class="spin"></div></div>`}
+/* 로그인 화면 */
+let loginTab='in';
+function viewLogin(msg){
+ view='login';nav(false);document.body.classList.remove('infield');
+ const up=loginTab==='up';
+ app.innerHTML=`<div class="hero"><div class="stripe"></div><h1 class="t big">디노 퀘스트</h1><p class="sub">${up?'새 계정을 만들어요':'내 계정으로 로그인해요'}</p></div>
+ <div class="tabs2"><button data-ltab="in" aria-current="${!up}">로그인</button><button data-ltab="up" aria-current="${up}">회원가입</button></div>
+ <div class="panel"><label class="lgl">아이디<input class="nm lin" id="lid" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="영어·숫자 4~15자"></label>
+ <label class="lgl">비밀번호<input class="nm lin" id="lpw" type="password" autocomplete="${up?'new-password':'current-password'}" maxlength="40" placeholder="6자 이상"></label>
+ ${up?'<label class="lgl">비밀번호 한 번 더<input class="nm lin" id="lpw2" type="password" autocomplete="new-password" maxlength="40"></label>':''}
+ <p class="note" id="lerr">${msg||''}</p><button class="btn" data-${up?'signup':'signin'}>${up?'계정 만들기':'로그인'}</button></div>
+ <p class="note">${up?'한 계정 안에 엄마, 아이처럼 연구원을 여러 명 만들 수 있어요.<br>이름이나 전화번호 같은 개인정보는 받지 않아요.':'로그인하면 어느 기기에서든 내 공룡을 이어서 키울 수 있어요.<br>한 번 로그인하면 이 기기에서는 계속 로그인돼 있어요.'}</p>`;
+ setTimeout(()=>$('#lid')?.focus(),50);
+}
+const authMsg=c=>({'auth/invalid-credential':'아이디나 비밀번호가 달라요','auth/wrong-password':'아이디나 비밀번호가 달라요','auth/user-not-found':'없는 아이디예요. [회원가입]에서 만들어 주세요','auth/email-already-in-use':'이미 있는 아이디예요. 다른 아이디를 써 주세요','auth/weak-password':'비밀번호는 6자 이상으로 써 주세요','auth/invalid-email':'아이디는 영어 소문자·숫자로 써 주세요','auth/too-many-requests':'너무 여러 번 시도했어요. 잠시 뒤에 다시 해 주세요','auth/network-request-failed':'인터넷 연결을 확인해 주세요'}[c]||'잠시 문제가 생겼어요. 다시 해 주세요 ('+c+')');
+async function doAuth(up){
+ const F=window.DQFB;if(!F)return;let id=($('#lid').value||'').trim().toLowerCase(),pw=$('#lpw').value||'';const err=$('#lerr');
+ if(!id.includes('@')&&!/^[a-z0-9_]{4,15}$/.test(id)){err.textContent='아이디는 영어 소문자·숫자 4~15자로 써 주세요';return}
+ if(pw.length<6){err.textContent='비밀번호는 6자 이상이에요';return}
+ if(up&&pw!==$('#lpw2').value){err.textContent='비밀번호 두 개가 달라요';return}
+ err.textContent=up?'계정을 만들고 있어요...':'로그인 중...';document.querySelectorAll('[data-signin],[data-signup]').forEach(b=>b.disabled=true);
+ try{if(up)await F.createUser(F.auth,emailOf(id),pw);else await F.signIn(F.auth,emailOf(id),pw)}
+ catch(e){err.textContent=authMsg(e.code||e.message);document.querySelectorAll('[data-signin],[data-signup]').forEach(b=>b.disabled=false)}
+}
+/* 동기화 */
+function readLocal(){const P=players(),saves={};for(const p of P.list){const t=localStorage.getItem(KEY+':'+p.id);if(t)saves[p.id]=t}return{P,saves}}
+const saveT=str=>{try{return JSON.parse(str).t||0}catch(e){return 0}};
+async function cloudPull(){
+ const F=window.DQFB;if(!F||!UID)return;pullBusy=true;
+ try{
+  const pd=await F.getDoc(F.doc(F.db,'accounts',UID)),cp=pd.exists()?pd.data():{},cl=cp.players?JSON.parse(cp.players):[],del=new Set(cp.del||[]);
+  const qs=await F.getDocs(F.collection(F.db,'accounts',UID,'saves')),cs={};qs.forEach(d=>{cs[d.id]=d.data()});
+  const L=readLocal(),acct=localStorage.getItem('dq-acct')||'';
+  let useLocal=acct===UID;
+  if(!useLocal&&!acct&&L.P.list.length){
+   useLocal=await new Promise(r=>{pop(`<h2>이 기기의 공룡</h2><p>이 기기에 있던 연구원 <b class="gold">${L.P.list.length}명</b>(${L.P.list.map(p=>esc(p.name)).join(', ')})을<br><b>${esc(ACC)}</b> 계정으로 옮길까요?</p><button class="btn" data-ok>네, 계정으로 옮길래요</button><button class="btn sub" id="imno" style="margin-top:10px">아니요</button>`);$('#box [data-ok]').onclick=()=>{unpop();r(true)};$('#imno').onclick=()=>{unpop();r(false)}});
+   if(!useLocal)try{localStorage.setItem('dq-local-backup',JSON.stringify(L))}catch(e){}
+  }
+  const list=[],saves={},pushIds=[];
+  const byId=new Map();for(const p of cl)if(!del.has(p.id))byId.set(p.id,p);
+  if(useLocal)for(const p of L.P.list){if(del.has(p.id))continue;const c=byId.get(p.id);if(!c||(p.last||0)>(c.last||0))byId.set(p.id,p)}
+  for(const [id,p] of byId){
+   const c=cs[id],l=useLocal?L.saves[id]:null;
+   if(l&&(!c||saveT(l)>=(c.t||0))){saves[id]=l;if(!c||saveT(l)>(c.t||0))pushIds.push(id)}else if(c)saves[id]=c.data;
+   list.push(p);
+  }
+  clearLocalGame();
+  try{localStorage.setItem(PKEY,JSON.stringify({list}));for(const id in saves)localStorage.setItem(KEY+':'+id,saves[id]);localStorage.setItem('dq-acct',UID)}catch(e){}
+  if(useLocal){cloudPlayersNow();pushIds.forEach(cloudSaveNow)}
+ }catch(e){console.error(e);floatMsg('인터넷 저장소에 연결하지 못했어요')}
+ pullBusy=false;
+}
+const qT={};let qPlayers=0;
+function cloudQ(pid){if(!UID||!window.DQFB||pullBusy)return;if(pid){clearTimeout(qT[pid]);qT[pid]=setTimeout(()=>cloudSaveNow(pid),1500)}else{clearTimeout(qPlayers);qPlayers=setTimeout(cloudPlayersNow,1500)}}
+async function cloudSaveNow(pid){const F=window.DQFB;if(!UID||!F)return;const s=localStorage.getItem(KEY+':'+pid);if(!s)return;try{await F.setDoc(F.doc(F.db,'accounts',UID,'saves',pid),{data:s,t:saveT(s)||Date.now()})}catch(e){console.error(e)}}
+let delIds=new Set();
+async function cloudPlayersNow(){const F=window.DQFB;if(!UID||!F)return;try{const d={players:JSON.stringify(players().list),t:Date.now()};if(delIds.size)d.del=F.arrayUnion(...delIds);await F.setDoc(F.doc(F.db,'accounts',UID),d,{merge:true})}catch(e){console.error(e)}}
+function cloudRm(pid,whole){const F=window.DQFB;if(!UID||!F)return;F.deleteDoc(F.doc(F.db,'accounts',UID,'saves',pid)).catch(()=>{});if(whole){delIds.add(pid);cloudQ()}}
+function cloudFlush(){for(const k in qT){clearTimeout(qT[k]);cloudSaveNow(k)}clearTimeout(qPlayers);if(UID)cloudPlayersNow()}
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){try{save()}catch(e){}cloudFlush()}});
+async function logout(){try{save()}catch(e){}cloudFlush();await sleep(600);clearLocalGame();try{localStorage.removeItem('dq-acct')}catch(e){}PID=null;S=null;W=null;UID=null;loginTab='in';const F=window.DQFB;if(F)await F.signOut(F.auth);viewLogin()}
+function startCloud(){
+ loading('불러오는 중...');
+ fbReady().then(F=>{
+  if(!F){viewPlayers();return}
+  F.onAuthStateChanged(F.auth,async u=>{
+   if(u){if(u.uid===UID)return;UID=u.uid;ACC=idOf(u.email);loading('내 공룡을 불러오는 중...');await cloudPull();PID=null;S=null;W=null;viewPlayers()}
+   else{UID=null;viewLogin()}
+  });
+ });
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.ltab){loginTab=d.ltab;viewLogin()}
+ else if('signin' in d)doAuth(false);
+ else if('signup' in d)doAuth(true);
+ else if('acctout' in d)pop(`<h2>로그아웃</h2><p><b>${esc(ACC)}</b> 계정에서 로그아웃할까요?<br><span class="note">공룡 기록은 계정에 저장돼 있어서 다시 로그인하면 그대로 있어요.</span></p><button class="btn" data-acctout2>로그아웃</button><button class="btn sub" data-close style="margin-top:10px">취소</button>`);
+ else if('acctout2' in d){unpop();logout()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&view==='login'){const b=$('[data-signin],[data-signup]');if(b)b.click()}});
+
 window.dinoDebug=()=>({W,S,spawnWild,spawnBoss,spawnTrainer});
 const H=window.claude?.hot;H?.ready?H.ready(start):start(H?.data??{});
 }
