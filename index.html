@@ -546,6 +546,9 @@ input.nm,textarea{user-select:text;-webkit-user-select:text}
 .spin{width:44px;height:44px;margin:24px auto;border:5px solid var(--line);border-top-color:var(--amber);border-radius:50%;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .lgl{display:block;text-align:left;font-size:16px;color:var(--mute);margin-top:6px}.lin{margin-top:4px;font-size:20px;text-align:left}
 .acct{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;font-size:16px;color:var(--mute)}.acct b{color:var(--amber);font-weight:400}
+.grade{position:absolute;left:0;right:0;top:12%;text-align:center;font-family:"Black Han Sans","Arial Black","Helvetica Neue",sans-serif;font-weight:900;font-size:44px;line-height:1.1;-webkit-text-stroke:2px #111;text-shadow:0 4px 0 rgba(0,0,0,.6);pointer-events:none;z-index:6;animation:gpop 1.7s forwards}
+.grade.g4{font-size:50px}.grade.g0{font-size:36px}
+@keyframes gpop{0%{transform:scale(.3);opacity:0}15%{transform:scale(1.25);opacity:1}25%{transform:scale(1)}80%{opacity:1}100%{transform:translateY(-30px);opacity:0}}
 </style>
 <script>
 {
@@ -1282,7 +1285,7 @@ function viewCatch(){
  const f=C.f;
  app.innerHTML=`<div class="msg">${C.ent.boss?'보스가 지쳤어요! 잡아 볼까요?':`<b>${josa(spName(f),'이','가')}</b> 지쳐 있어요. 볼을 던져 봐요!`}</div>
  <div class="field stage" id="stage">${scene(MAPS[S.cur].k)}<div class="ring" id="ring"></div><div class="wild" id="wild">${dino(f,{flip:1})}</div><div class="hint">↑ 볼을 잡고 휙!</div><div class="ball" id="ball">${BALL}</div></div>
- <div class="balls" id="balls"></div><div class="msg" id="msg" style="min-height:0">링이 초록색으로 작을 때 맞히면 잘 잡혀요 · 볼 ${S.balls}개</div>
+ <div class="balls" id="balls"></div><div class="msg" id="msg" style="min-height:0">링이 작을 때 맞힐수록 Good → Nice → Great → Excellent → <b>참 잘했어요!</b> · 볼 ${S.balls}개</div>
  <button class="btn sub" data-skip>그냥 보내 주기</button>`;
  if(C.balls<1){$('#msg').innerHTML='볼이 없어요! 상점에서 사 올 수 있어요';$('[data-skip]').insertAdjacentHTML('beforebegin','<button class="btn" data-toshop style="margin-bottom:10px">상점에서 볼 사기</button>')}
  balls();setupBall();spin();
@@ -1312,10 +1315,12 @@ async function throwBall(rx,ry,vx,vy){
  const fly=ball.animate([{transform:T(rx,ry,1.1,0),easing:'ease-out'},{transform:T((rx+ex)/2,peak,.85,360),easing:'ease-in'},{transform:T(ex,ey,.6,720)}],{duration:weak?420:520,fill:'forwards'});
  await fly.finished;
  if(!hit){tone(220,.3,'sawtooth');const out=weak?[ex,G.H+70]:[ex+(ex-rx)*.6,ey-150];await ball.animate([{transform:T(ex,ey,.6,720)},{transform:T(...out,.4,900),opacity:0}],{duration:420,fill:'forwards'}).finished;ball.getAnimations().forEach(a=>a.cancel());ball.style.transform=T(...G.rest,1,0);$('#msg').innerHTML=weak?'힘이 약했어요! <b>더 세게 휙!</b>':'빗나갔어요! <b>공룡 쪽으로</b> 던져 봐요';return afterMiss()}
+ const off=Math.abs(ex-cx)/(G.mw*.4),gi=s<.38&&off<.4?4:s<.52?3:s<.68?2:s<.85?1:0,GR=[['Good',0,'#cfd8cf'],['Nice',.06,'#7ad8ff'],['Great',.13,'#5fdc78'],['Excellent',.22,'#ffd23f'],['참 잘했어요!',.32,'#ff7ab0']][gi];
  cancelAnimationFrame(raf);$('#ring').classList.add('off');fly.cancel();ball.style.transform=T(cx,cy,.6,0);
+ {const g=document.createElement('div');g.className='grade g'+gi;g.style.color=GR[2];g.textContent=GR[0];$('#stage').appendChild(g);setTimeout(()=>g.remove(),1700);tune(gi>=4?[784,988,1175,1568]:gi>=3?[659,880,1046]:gi>=2?[587,784]:[523],.1);if(gi>=4)confetti()}
  wild.classList.add('in');await sleep(350);$('#msg').innerHTML='흔들... 흔들...';ball.classList.add('shake');for(let i=0;i<3;i++)tone(300,.08,'square',i*.5);
  await sleep(1550);ball.classList.remove('shake');
- const p=.72-f.st*.05-(C.ent.boss?.15:0)-(C.ent.legend?.1:0)+(s<.52?.25:s<.75?.1:0);
+ const p=.72-f.st*.05-(C.ent.boss?.15:0)-(C.ent.legend?.1:0)+GR[1];
  if(Math.random()<p){
   C.done=true;tune([523,659,784,1047]);confetti();
   const m={...f,id:++S.n,xp:0,ev:0,ch:0};delete m.boss;m.hp=maxHp(m);S.mons.push(m);seen(m,2);
@@ -1823,7 +1828,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&view==='login'){const b=$('[data-signin],[data-signup]');if(b)b.click()}});
 
-window.dinoDebug=()=>({W,S,spawnWild,spawnBoss,spawnTrainer});
+window.dinoDebug=()=>({W,S,spawnWild,spawnBoss,spawnTrainer,startCatch,throwBall,setRing:v=>{cancelAnimationFrame(raf);ringS=v},G:()=>G});
 const H=window.claude?.hot;H?.ready?H.ready(start):start(H?.data??{});
 }
 
